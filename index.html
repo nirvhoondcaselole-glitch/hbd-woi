@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Olla</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:ui-rounded,"Nunito",system-ui,sans-serif;background:linear-gradient(160deg,#1b1b4b,#3b2478 50%,#173f8a);background-attachment:fixed;color:#fff;min-height:100vh;line-height:1.6;overflow-x:hidden}
+h1,h2{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:700;line-height:1.2;text-align:center}
+h1{font-size:2.8rem}h2{font-size:2.1rem;margin-bottom:10px}h3{margin-bottom:8px}
+button{font:inherit;color:#fff;background:linear-gradient(135deg,#8b5cf6,#3b82f6);border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+button:active{transform:scale(.94)}
+.card{background:#ffffff1a;border:1px solid #ffffff2e;border-radius:22px;padding:20px;margin:16px 0;text-align:center}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{position:fixed;inset:0;z-index:30;background:linear-gradient(170deg,#14143a,#4c2a99);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:auto;padding:16px}
+#clock{font-size:3.6rem;font-weight:200;line-height:1}
+#dots{display:flex;gap:14px}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}#dots i.on{background:#fff}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+#pad button{width:72px;height:72px;padding:0;font-size:1.7rem;background:#ffffff26}
+#msg{min-height:1.6em;text-align:center;color:#d8ccff}
+</style>
+<div id="lock">
+  <div id="clock">00:00</div>
+  <div>🔒 HP rahasia milik Olla</div>
+  <div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="msg">Masukkan kata sandi</div>
+  <div id="pad"></div>
+</div>
+
+<style>
+main{max-width:480px;margin:0 auto;padding:60px 16px 110px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#12123aee;display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border-radius:14px;padding:4px 0;flex:1;max-width:76px;font-size:.68rem}
+nav button b{display:block;font-size:1.35rem}nav button.on{background:#ffffff2e}
+#music{position:fixed;top:10px;right:10px;z-index:11;padding:6px 12px}
+section{display:none;animation:in .5s}section.on{display:block}@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.count{display:flex;justify-content:center;gap:10px}.count div{background:#0004;border-radius:14px;padding:8px;min-width:64px}.count b{display:block;font-size:1.6rem}
+#balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#balloons button{background:none;font-size:2.8rem;padding:2px;animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px)}}
+.long p{margin-bottom:12px;text-align:left}
+</style>
+<button id="music" class="hide">🔊 Musik</button>
+<main class="hide" id="app">
+
+<section id="home" class="on">
+  <h1>Selamat Ulang Tahun,<br>Olla! 🎂</h1>
+  <p style="text-align:center">6 Desember · hari spesialnya adikku</p>
+  <div class="card"><h3 id="cdTitle">Menuju hari H</h3><div class="count" id="cd"></div></div>
+  <div class="card long">
+    <h2>Halo, Adek 💜</h2>
+    <p>Akhirnya kamu berhasil masuk! Website kecil ini dibuat khusus buat kamu. Bukan buat orang lain, cuma buat Olla.</p>
+    <p>Kamu bukan adik kandungku, tapi aku sudah anggap kamu adikku sendiri. Dan aku senang banget bisa berteman sama kamu.</p>
+    <p>Hari ini semua halaman di sini punya satu tugas: bikin kamu senyum. Jelajahi pelan-pelan ya. Ada kalender, kado, game, surat rahasia, dan satu penutup. Jangan ada yang dilewati!</p>
+  </div>
+  <div class="card"><h3>Pecahkan balonnya, ada pesan di dalam 🎈</h3><div id="balloons"></div><p id="balloonMsg"></p></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#fff;color:#2b2060;border-radius:16px;padding:12px;font-weight:700}
+.cal span{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.cal .h{font-size:.75rem;color:#7c5cd6}.cal .sun{color:#d6336c}
+.cal button{aspect-ratio:1;padding:0;background:none;color:#d6336c;font-weight:800;position:relative}
+.cal button::after{content:"";position:absolute;inset:-3px -1px;border:4px solid #8b5cf6;border-radius:48% 52% 50% 45%;transform:rotate(-14deg);animation:pu 1s infinite alternate}
+@keyframes pu{to{transform:rotate(-8deg) scale(1.18)}}
+</style>
+<section id="kal">
+  <h2>Desember 2026 🗓️</h2>
+  <div class="cal" id="cal"></div>
+  <div class="card"><p>Ada tanggal yang dilingkari... <b>Minggu, 6 Desember</b>. Coba ketuk angkanya 👆</p><p id="calMsg"></p></div>
+</section>
+
+<style>
+#gift{background:none;font-size:9rem;padding:0;animation:wig 1.6s infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-6deg)}}
+#paper{background:repeating-linear-gradient(#fffdf6 0 28px,#c9d6f5 28px 29px);color:#2b2060;border-radius:8px;padding:29px 20px;line-height:29px;box-shadow:0 12px 30px #0006;animation:un .9s ease-out;transform-origin:top}
+@keyframes un{from{transform:scaleY(.05);opacity:0}}
+#paper p{margin-bottom:29px}
+</style>
+<section id="kado">
+  <h2>Kado Buat Olla 🎁</h2>
+  <div class="card" id="giftBox"><button id="gift" aria-label="Buka kado">🎁</button><p id="giftMsg">Ketuk kadonya 3 kali</p></div>
+  <div id="paper" class="hide">
+    <p><b>Untuk Olla, adikku 💜</b></p>
+    <p>Selamat ulang tahun! Hari ini 6 Desember, hari di mana dunia kedatangan satu orang yang sekarang aku sayangi seperti adik sendiri.</p>
+    <p>Aku mungkin nggak selalu pintar ngomong manis. Kadang aku cuma bisa bercanda, kadang cuma bisa bilang "iya" atau "semangat". Tapi lewat kertas ini aku mau kamu tahu: aku bersyukur banget kenal kamu.</p>
+    <p>Terima kasih sudah jadi teman cerita, teman ketawa, dan adek yang bikin hari-hari lebih ramai. Hal-hal kecil dari kamu itu berarti, walaupun mungkin kamu sendiri nggak sadar.</p>
+    <p>Di umur yang baru ini, semoga kamu selalu sehat. Semoga tidurmu nyenyak, makanmu enak, dan hatimu tenang. Semoga sekolah dan semua yang lagi kamu usahakan dimudahkan. Pelan-pelan juga nggak apa-apa, yang penting jalan terus.</p>
+    <p>Kalau nanti ada hari yang berat, ingat ya: kamu nggak harus kuat setiap waktu. Boleh capek, boleh nangis, boleh istirahat. Cerita ke orang yang kamu percaya, ke keluargamu, atau ke aku. Jangan dipendam sendirian.</p>
+    <p>Jangan terlalu keras sama diri sendiri. Kamu nggak perlu jadi seperti orang lain untuk jadi berharga. Versi kamu yang apa adanya itu sudah keren.</p>
+    <p>Semoga kamu dikelilingi orang-orang baik, yang menghargai kamu dan ikut senang saat kamu berhasil. Semoga mimpi-mimpimu satu per satu jadi nyata, termasuk yang masih kamu simpan diam-diam.</p>
+    <p>Aku nggak bisa janji selalu ada setiap detik, tapi aku akan selalu jadi salah satu orang yang mendoakan dan mendukung kamu.</p>
+    <p>Sekali lagi, selamat ulang tahun, Olla. Tetap jadi adek yang ceria, baik hati, dan (sedikit) nyebelin 😝</p>
+    <p style="text-align:right">Dengan sayang,<br>Kakakmu 💙💜</p>
+  </div>
+</section>
+
+<style>
+.board{display:grid;gap:8px;justify-content:center;margin:10px 0}
+#mem{grid-template-columns:repeat(4,62px)}#ttt{grid-template-columns:repeat(3,70px)}
+.board button{height:62px;padding:0;border-radius:14px;font-size:1.7rem}#ttt button{height:70px}
+#field{position:relative;height:260px;background:#0004;border-radius:16px;overflow:hidden}
+#field button{position:absolute;background:none;font-size:2.4rem;padding:4px}
+#cake{font-size:6rem}#flames{font-size:1.8rem;min-height:2.6rem}#flames button{background:none;padding:0 4px}
+#wheel{font-size:1.3rem;min-height:2.2em;font-weight:700}
+input{font:inherit;width:90px;padding:8px;border-radius:12px;border:0;text-align:center}
+</style>
+<section id="game">
+  <h2>Arena Game 🎮</h2>
+  <div class="card"><h3>1. Tiup Lilin</h3><p>Buat permohonan, lalu ketuk tiap api.</p><div id="flames"></div><div id="cake">🎂</div><p id="cakeMsg"></p><button id="cakeReset">Nyalakan lagi</button></div>
+  <div class="card"><h3>2. Cocokkan Kartu</h3><div class="board" id="mem"></div><p id="memMsg"></p><button id="memReset">Acak ulang</button></div>
+  <div class="card"><h3>3. Tangkap Kue (20 detik)</h3><div id="field"></div><p id="catchMsg">Skor: 0</p><button id="catchStart">Mulai</button></div>
+  <div class="card"><h3>4. Tic Tac Toe lawan Kakak</h3><div class="board" id="ttt"></div><p id="tttMsg"></p><button id="tttReset">Main lagi</button></div>
+  <div class="card"><h3>5. Tebak Angka 1–50</h3><input id="guess" type="number" inputmode="numeric" aria-label="Tebakan"> <button id="guessBtn">Tebak</button><p id="guessMsg">Kakak sudah simpan satu angka.</p></div>
+  <div class="card"><h3>6. Roda Hadiah</h3><p id="wheel">🎡</p><button id="spin">Putar</button></div>
+  <div class="card"><h3>7. Kuis Ultah</h3><p id="quizQ"></p><div id="quizA"></div><p id="quizMsg"></p></div>
+</section>
+
+<style>
+.env{display:block;width:100%;margin:8px 0;border-radius:16px;text-align:left}
+#note{min-height:3em;margin-top:10px}
+</style>
+<section id="surprise">
+  <h2>Kotak Kejutan ✨</h2>
+  <div class="card"><h3>Surat "Buka Kalau..." 💌</h3><div id="envs"></div><p id="note"></p></div>
+  <div class="card"><h3>Toples Alasan 🫙</h3><p id="reason">Kenapa kamu spesial?</p><button id="reasonBtn">Ambil satu kertas</button></div>
+  <div class="card"><h3>Kupon Ultah 🎟️</h3><p>Pilih satu, lalu screenshot dan kirim ke Kakak.</p><div id="coupons"></div><p id="couponMsg"></p></div>
+  <div class="card"><h3>Jangan Dipencet 🚫</h3><button id="dont">Jangan!</button><p id="dontMsg"></p></div>
+</section>
+
+<section id="end">
+  <h2>Penutup 🌙</h2>
+  <div class="card long">
+    <p>Kamu sudah sampai di halaman terakhir. Terima kasih sudah membuka semuanya pelan-pelan.</p>
+    <p>Website ini mungkin sederhana, tapi dibuat dengan niat yang besar: supaya kamu tahu bahwa hari lahirmu layak dirayakan.</p>
+    <p>Semoga tahun barumu penuh tawa, kabar baik, dan hal-hal yang bikin kamu bangga sama diri sendiri. Kalau suatu hari kamu lupa betapa berartinya kamu, buka lagi halaman ini.</p>
+    <p style="text-align:center"><b>Selamat ulang tahun, Olla. Aku sayang kamu, adekku. 💜</b></p>
+  </div>
+  <div style="text-align:center"><button id="fire">🎆 Kejutan terakhir</button><h1 id="final"></h1></div>
+</section>
+</main>
+
+<nav class="hide" id="nav"></nav>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
+
+<script>
+const $=id=>document.getElementById(id), pick=a=>a[Math.random()*a.length|0];
+const el=(tag,txt,parent,fn)=>{const e=document.createElement(tag);e.textContent=txt;if(fn)e.onclick=fn;parent.appendChild(e);return e};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* confetti */
+const cv=$('fx'),cx=cv.getContext('2d');let bits=[],running=false;
+function boom(x=innerWidth/2,y=innerHeight/3,n=110){
+  cv.width=innerWidth;cv.height=innerHeight;
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*8+2;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,t:90,c:pick(['#c4b5fd','#60a5fa','#f9a8d4','#fde68a','#fff'])})}
+  if(!running){running=true;draw()}
+}
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(b=>b.t-->0);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.18;b.vx*=.98;cx.fillStyle=b.c;cx.fillRect(b.x,b.y,7,7)}
+  if(bits.length)requestAnimationFrame(draw);else running=false;
+}
+
+/* musik: melodi Happy Birthday (instrumental) */
+let ac,musicOn=false,timer;
+const N={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784};
+const song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2.5]];
+function play(){
+  let t=ac.currentTime+.1;
+  for(const[n,d]of song){
+    const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=N[n];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*.5);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*.5);t+=d*.5;
+  }
+  timer=setTimeout(play,(t-ac.currentTime+1.2)*1000);
+}
+function setMusic(on){
+  try{
+    clearTimeout(timer);if(ac)ac.close();ac=null;musicOn=on;
+    if(on){ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();play()}
+  }catch(e){musicOn=false}
+  $('music').textContent=musicOn?'🔊 Musik':'🔇 Musik';
+}
+$('music').onclick=()=>setMusic(!musicOn);
+
+/* kunci */
+let code='',wrong=0;
+const dots=[...$('dots').children];
+function key(k){
+  if(k==='⌫')code=code.slice(0,-1);else if(code.length<6)code+=k;
+  dots.forEach((d,i)=>d.className=i<code.length?'on':'');
+  if(code.length<6)return;
+  if(code==='061210'){
+    $('lock').classList.add('hide');['app','nav','music'].forEach(i=>$(i).classList.remove('hide'));
+    setMusic(true);boom();setTimeout(()=>boom(innerWidth*.2),400);setTimeout(()=>boom(innerWidth*.8),800);
+  }else{
+    wrong++;$('msg').textContent=wrong<3?'Salah, coba lagi 🙈':'Petunjuk: tanggal spesialmu, 6 angka';
+    $('dots').className='shake';setTimeout(()=>{code='';$('dots').className='';dots.forEach(d=>d.className='')},450);
+  }
+}
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{const b=el('button',k,$('pad'),()=>key(k));if(!k)b.style.visibility='hidden'});
+addEventListener('keydown',e=>{if(!$('lock').classList.contains('hide')&&(/^\d$/.test(e.key)||e.key==='Backspace'))key(e.key==='Backspace'?'⌫':e.key)});
+
+/* navigasi */
+const pages=[['home','🏠','Beranda'],['kal','🗓️','Kalender'],['kado','🎁','Kado'],['game','🎮','Game'],['surprise','✨','Kejutan'],['end','🌙','Penutup']];
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.p===id));scrollTo(0,0);
+}
+pages.forEach(([id,i,t])=>{const b=el('button','',$('nav'),()=>go(id));b.innerHTML='<b>'+i+'</b>'+t;b.dataset.p=id});go('home');
+
+/* jam & hitung mundur (WIB) */
+function tick(){
+  const now=new Date();$('clock').textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const left=new Date('2026-12-06T00:00:00+07:00')-now;
+  if(left<=0){$('cdTitle').textContent=left>-864e5?'HARI INI ULANG TAHUNMU! 🥳':'Sudah dirayakan, 6 Desember 2026 💜';$('cd').innerHTML='';return}
+  const s=left/1000|0;
+  $('cd').innerHTML=[[s/86400,'hari'],[s/3600%24,'jam'],[s/60%60,'menit'],[s%60,'detik']].map(([v,l])=>'<div><b>'+(v|0)+'</b>'+l+'</div>').join('');
+}
+tick();setInterval(tick,1000);
+
+/* balon */
+['Kamu berharga 💜','Senyum dulu dong 😁','Semoga sehat selalu 🌷','Mimpimu bisa tercapai ⭐','Adek kesayangan 🫶','Traktirannya ditunggu 😝'].forEach(m=>{
+  const b=el('button','🎈',$('balloons'),e=>{$('balloonMsg').textContent=m;boom(e.clientX,e.clientY,40);b.style.visibility='hidden'});
+  b.style.filter='hue-rotate('+(Math.random()*100+200|0)+'deg)';
+});
+
+/* kalender: 1 Des 2026 = Selasa */
+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(d=>el('span',d,$('cal')).className='h');
+el('span','',$('cal'));el('span','',$('cal'));
+for(let d=1;d<=31;d++){
+  if(d===6)el('button','6',$('cal'),()=>{$('calMsg').textContent='🎉 HARI ULANG TAHUN OLLA! Kadonya sudah menunggu...';boom();setTimeout(()=>go('kado'),1800)});
+  else el('span',d,$('cal')).className=(d+1)%7===0?'sun':'';
+}
+
+/* kado */
+let taps=0;
+$('gift').onclick=()=>{
+  taps++;$('giftMsg').textContent=['','Hmm, dikit lagi...','Sekali lagi!'][taps]||'';
+  if(taps===3){$('giftBox').classList.add('hide');$('paper').classList.remove('hide');boom();setTimeout(()=>boom(innerWidth/2,innerHeight/2),500)}
+};
+
+/* 1 lilin */
+function cake(){
+  $('flames').innerHTML='';$('cakeMsg').textContent='';
+  for(let i=0;i<6;i++){const b=el('button','🔥',$('flames'),()=>{if(b.textContent!=='🔥')return;b.textContent='💨';if(![...$('flames').children].some(c=>c.textContent==='🔥')){$('cakeMsg').textContent='Yeay! Semoga permohonanmu terkabul ✨';boom()}})}
+}
+$('cakeReset').onclick=cake;cake();
+
+/* 2 memori */
+function memory(){
+  let open=[],found=0,moves=0;$('mem').innerHTML='';$('memMsg').textContent='';
+  shuffle(Array.from('🎂🎁🎈🦋🌙🍭🧸⭐'.repeat(2))).forEach(v=>{
+    const b=el('button','?',$('mem'),()=>{
+      if(open.length>1||b.textContent!=='?')return;
+      b.textContent=v;open.push(b);
+      if(open.length<2)return;
+      moves++;
+      if(open[0].textContent===v){open=[];if(++found===8){$('memMsg').textContent='Menang dalam '+moves+' langkah! 🧠';boom()}}
+      else setTimeout(()=>{open.forEach(c=>c.textContent='?');open=[]},700);
+    });
+  });
+}
+$('memReset').onclick=memory;memory();
+
+/* 3 tangkap kue */
+let catching;
+$('catchStart').onclick=()=>{
+  clearInterval(catching);let score=0,t=0;const f=$('field');f.innerHTML='';$('catchMsg').textContent='Skor: 0';
+  catching=setInterval(()=>{
+    f.innerHTML='';
+    if(++t>25){clearInterval(catching);$('catchMsg').textContent='Selesai! Skor kamu '+score+' 🍰';boom();return}
+    const b=el('button',pick(['🧁','🍰','🍩','🍓']),f,()=>{$('catchMsg').textContent='Skor: '+(++score);b.remove()});
+    b.style.left=Math.random()*80+'%';b.style.top=Math.random()*75+'%';
+  },800);
+};
+
+/* 4 tic tac toe */
+let g,over;
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const won=p=>lines.some(l=>l.every(i=>g[i]===p));
+function show(){[...$('ttt').children].forEach((b,i)=>b.textContent=g[i])}
+function check(){
+  const m=won('💜')?'Kamu menang! Hebat 🏆':won('💙')?'Kakak menang, coba lagi 😝':g.every(x=>x)?'Seri! 🤝':'';
+  if(m){over=true;$('tttMsg').textContent=m;if(won('💜'))boom()}
+}
+function move(i){
+  if(over||g[i])return;g[i]='💜';show();check();if(over)return;
+  const free=g.map((x,j)=>x?-1:j).filter(j=>j>=0);
+  const find=p=>free.find(j=>{g[j]=p;const w=won(p);g[j]='';return w});
+  let c=find('💙');if(c===undefined&&Math.random()<.7)c=find('💜');if(c===undefined)c=pick(free);
+  g[c]='💙';show();check();
+}
+function ttt(){g=Array(9).fill('');over=false;$('tttMsg').textContent='Kamu 💜, Kakak 💙';$('ttt').innerHTML='';for(let i=0;i<9;i++)el('button','',$('ttt'),()=>move(i))}
+$('tttReset').onclick=ttt;ttt();
+
+/* 5 tebak angka */
+let secret=1+Math.random()*50|0,tries=0;
+$('guessBtn').onclick=()=>{
+  const v=+$('guess').value;if(v<1||v>50){$('guessMsg').textContent='Isi angka 1 sampai 50 ya';return}
+  tries++;
+  if(v===secret){$('guessMsg').textContent='Benar! '+tries+' kali tebak 🎯 Angka baru sudah disimpan.';boom();secret=1+Math.random()*50|0;tries=0}
+  else $('guessMsg').textContent=v<secret?'Kurang besar ⬆️':'Kebesaran ⬇️';
+};
+
+/* 6 roda */
+$('spin').onclick=()=>{
+  const p=['🍦 Traktir es krim','🍫 Satu cokelat','🎧 Request lagu','🫂 Sesi curhat gratis','🧋 Traktir minuman','😜 Kirim selfie konyol'];let n=0;$('spin').disabled=true;
+  const t=setInterval(()=>{$('wheel').textContent=p[n++%p.length];if(n>18){clearInterval(t);$('wheel').textContent='Dapat: '+pick(p);$('spin').disabled=false;boom()}},100);
+};
+
+/* 7 kuis */
+const quiz=[['Tanggal berapa hari spesial Olla?',['5 Desember','6 Desember','16 Desember'],1],['Tanggal 6 Desember 2026 jatuh di hari apa?',['Sabtu','Senin','Minggu'],2],['Siapa yang paling spesial hari ini?',['Olla','Kue','Kakak'],0]];
+let q=0;
+function ask(){
+  $('quizA').innerHTML='';
+  if(q>=quiz.length){$('quizQ').textContent='Lulus semua! 🎓';el('button','Ulangi',$('quizA'),()=>{q=0;$('quizMsg').textContent='';ask()});boom();return}
+  const[t,a,r]=quiz[q];$('quizQ').textContent=t;
+  a.forEach((x,i)=>{el('button',x,$('quizA'),()=>{if(i===r){q++;$('quizMsg').textContent='Benar ✅';ask()}else $('quizMsg').textContent='Ups, coba lagi ❌'}).style.margin='4px'});
+}
+ask();
+
+/* kejutan */
+[['😢 Buka kalau lagi sedih','Nggak apa-apa sedih. Tarik napas pelan. Perasaan ini nggak selamanya. Cerita ke orang yang kamu percaya, ya. Kakak juga siap dengerin.'],
+ ['😴 Buka kalau lagi capek','Istirahat itu bukan menyerah. Minum air, rebahan sebentar, lanjut lagi kalau sudah siap.'],
+ ['😳 Buka kalau lagi nggak percaya diri','Kamu nggak harus sempurna buat jadi berharga. Kamu sudah sejauh ini, itu hebat.'],
+ ['🥰 Buka kalau kangen','Kirim aja chat "kak". Satu kata cukup.'],
+ ['🤫 Buka kalau penasaran','Rahasianya: yang bikin website ini senyum-senyum sendiri bayangin reaksimu.']
+].forEach(([t,m])=>el('button',t,$('envs'),()=>{$('note').textContent=m;boom(innerWidth/2,innerHeight/2,35)}).className='env');
+const reasons=['Kamu bikin suasana jadi ramai 🎉','Kamu adek yang Kakak sayang 💜','Berteman sama kamu itu menyenangkan 🤝','Kamu layak bahagia 🌈','Tanpa kamu, siapa yang mau diisengin? 😝','Kamu cuma ada satu di dunia ⭐'];
+let r=0;$('reasonBtn').onclick=()=>$('reason').textContent=reasons[r++%reasons.length];
+['🍦 Traktir jajan','🎬 Nonton bareng','👂 Didengerin curhat'].forEach(c=>el('button',c,$('coupons'),()=>{$('couponMsg').textContent='🎟️ KUPON SAH untuk Olla: '+c;boom()}).style.margin='4px');
+let d=0;$('dont').onclick=()=>{
+  const m=['Dibilang jangan 😤','Masih dipencet juga?','Oke, kamu keras kepala.','Ya sudah, ini hadiahnya: SAYANG ADEK 💜💜💜'];
+  $('dontMsg').textContent=m[Math.min(d,3)];if(d++>=3)for(let i=0;i<5;i++)setTimeout(()=>boom(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*250);
+};
+
+$('fire').onclick=()=>{$('final').textContent='HBD OLLA 🎉';for(let i=0;i<10;i++)setTimeout(()=>boom(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*300)};
+</script>
+</body>
+</html>
